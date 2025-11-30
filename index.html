@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Storie Assurde</title>
+    <style>
+        :root {
+            --accent: #FF9500; /* Apple Orange */
+            --accent-gradient: linear-gradient(135deg, #FF9500 0%, #FF5E3A 100%);
+            --accent-soft: rgba(255, 149, 0, 0.14);
+            --glass-bg: rgba(255, 255, 255, 0.72);
+            --glass-border: rgba(255, 255, 255, 0.9);
+            --text-main: #1d1d1f;
+            --text-sub: #86868b;
+            --orange-shadow: 0 22px 60px rgba(255, 149, 0, 0.25);
+            --radius: 28px;
+        }
+
+        /* SFONDO FLUIDO ANIMATO */
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+            background: linear-gradient(-45deg, #fff1eb, #ace0f9, #fff1eb, #ffd194);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            overflow: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* CARD VETRO (GLASSMORPHISM) */
+        .glass-card {
+            width: 90%;
+            max-width: 400px;
+            min-height: 520px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border-radius: var(--radius);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--orange-shadow);
+            padding: 30px 26px 32px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: stretch;
+            text-align: center;
+            position: relative;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            z-index: 1;
+        }
+
+        .glass-card::before,
+        .glass-card::after {
+            content: "";
+            position: absolute;
+            border-radius: 999px;
+            z-index: -1;
+            filter: blur(10px);
+            opacity: 0.9;
+        }
+
+        .glass-card::before {
+            width: 210px;
+            height: 210px;
+            top: -70px;
+            right: -60px;
+            background: radial-gradient(circle at 30% 30%, rgba(255, 149, 0, 0.28), transparent 60%);
+        }
+
+        .glass-card::after {
+            width: 180px;
+            height: 180px;
+            bottom: -60px;
+            left: -40px;
+            background: radial-gradient(circle at 70% 70%, rgba(255, 94, 58, 0.24), transparent 60%);
+        }
+
+        .glass-card:hover {
+            transform: translateY(-4px) scale(1.01);
+            box-shadow: 0 28px 70px rgba(0,0,0,0.18);
+        }
+
+        /* HEADER / BADGE */
+        .top-badge {
+            position: absolute;
+            top: 14px;
+            left: 18px;
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1.4px;
+            background: rgba(0,0,0,0.04);
+            border: 1px solid rgba(0,0,0,0.06);
+            color: var(--text-sub);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .badge-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 999px;
+            background: var(--accent);
+            box-shadow: 0 0 8px rgba(255,149,0,0.7);
+        }
+
+        /* TYPOGRAPHY */
+        h1 {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 6px;
+            letter-spacing: -0.5px;
+        }
+
+        h2 {
+            font-size: 24px;
+            font-weight: 650;
+            color: var(--text-main);
+            margin: 0 0 14px 0;
+        }
+
+        p {
+            font-size: 15px;
+            color: var(--text-sub);
+            line-height: 1.5;
+            margin-bottom: 24px;
+        }
+
+        .subtext-small {
+            font-size: 12px;
+            color: var(--text-sub);
+            margin-top: 4px;
+        }
+
+        /* INPUT FIELD ELEGANTE */
+        input[type="text"] {
+            width: 100%;
+            padding: 18px;
+            border-radius: 18px;
+            border: 1px solid rgba(255,255,255,0.7);
+            background: rgba(255,255,255, 0.8);
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+            font-size: 17px;
+            text-align: center;
+            color: var(--text-main);
+            margin-bottom: 22px;
+            outline: none;
+            transition: all 0.25s ease;
+        }
+
+        input[type="text"]:focus {
+            background: white;
+            box-shadow: 0 4px 22px rgba(255, 149, 0, 0.18);
+            transform: translateY(-1px);
+            border-color: rgba(255,149,0,0.7);
+        }
+
+        input::placeholder {
+            color: #C7C7CC;
+        }
+
+        /* BOTTONI CON GRADIENTE ARANCIO */
+        .btn-primary {
+            background: var(--accent-gradient);
+            color: white;
+            font-size: 17px;
+            font-weight: 600;
+            border: none;
+            border-radius: 40px;
+            padding: 16px 0;
+            width: 100%;
+            cursor: pointer;
+            box-shadow: 0 10px 22px rgba(255, 94, 58, 0.25);
+            transition: transform 0.16s, box-shadow 0.16s, filter 0.16s;
+        }
+
+        .btn-primary:active {
+            transform: scale(0.97);
+            box-shadow: 0 5px 12px rgba(255, 94, 58, 0.2);
+            filter: brightness(0.96);
+        }
+
+        .btn-secondary {
+            margin-top: 10px;
+            background: rgba(0,0,0,0.85);
+            color: #fff;
+            font-size: 15px;
+            font-weight: 500;
+            border-radius: 40px;
+            padding: 12px 0;
+            width: 100%;
+            border: none;
+            cursor: pointer;
+            opacity: 0.95;
+            transition: opacity 0.15s, transform 0.15s;
+        }
+
+        .btn-secondary:active {
+            transform: scale(0.98);
+            opacity: 1;
+        }
+
+        /* INDICATORE PROGRESSO */
+        .progress-indicator {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--accent);
+            font-weight: 700;
+            margin-bottom: 12px;
+            opacity: 0.85;
+        }
+
+        .step-dots {
+            display: flex;
+            justify-content: center;
+            gap: 4px;
+            margin-bottom: 18px;
+        }
+
+        .step-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 999px;
+            background: rgba(0,0,0,0.06);
+        }
+
+        .step-dot.active {
+            background: var(--accent);
+            box-shadow: 0 0 8px rgba(255,149,0,0.8);
+        }
+
+        /* SCREEN MANAGEMENT */
+        .screen {
+            display: none;
+            width: 100%;
+            animation: fadeIn 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .screen.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* RISULTATO FINALE */
+        .story-box {
+            background: rgba(255,255,255,0.75);
+            border-radius: 20px;
+            padding: 18px 16px;
+            text-align: left;
+            max-height: 320px;
+            overflow-y: auto;
+            margin-bottom: 16px;
+            border: 1px solid rgba(255,255,255,0.9);
+        }
+
+        .story-part {
+            margin-bottom: 12px;
+            font-size: 16px;
+            color: var(--text-main);
+        }
+
+        .highlight {
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .dialogue {
+            font-style: italic;
+            color: #555;
+            border-left: 3px solid var(--accent);
+            padding-left: 10px;
+            margin: 5px 0 12px 0;
+        }
+
+        /* ICONE */
+        .big-emoji {
+            font-size: 58px;
+            margin-bottom: 16px;
+            display: inline-block;
+            filter: drop-shadow(0 10px 20px rgba(0,0,0,0.12));
+        }
+
+        .shake-anim {
+            animation: shake 3s infinite ease-in-out;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: rotate(0deg); }
+            10%, 30%, 50%, 70%, 90% { transform: rotate(-5deg); }
+            20%, 40%, 60%, 80% { transform: rotate(5deg); }
+        }
+
+        .hint-text {
+            font-size: 12px;
+            margin-top: 4px;
+            color: var(--text-sub);
+        }
+    </style>
+</head>
+<body>
+
+<div class="glass-card">
+
+    <div class="top-badge">
+        <span class="badge-dot"></span>
+        PARTY MODE
+    </div>
+
+    <!-- HOME -->
+    <div id="screen-home" class="screen active">
+        <div class="big-emoji">🔥</div>
+        <h1>Il Gioco del Foglietto</h1>
+        <p>Scrivete, passate il telefono e lasciate che la storia si trasformi in qualcosa di totalmente assurdo.</p>
+        <button class="btn-primary" onclick="startGame()">Nuova storia</button>
+        <div class="subtext-small">
+            Tipo "Cadavre Exquis", ma versione <strong>smartphone</strong>.
+        </div>
+    </div>
+
+    <!-- GIOCO -->
+    <div id="screen-game" class="screen">
+        <div class="progress-indicator" id="step-count">Domanda 1 di 10</div>
+        <div class="step-dots" id="step-dots"></div>
+
+        <h2 id="question-text">Domanda</h2>
+        <input type="text" id="game-input" autocomplete="off" placeholder="Scrivi qui...">
+        <button class="btn-primary" onclick="nextStep()">Fatto</button>
+        <div class="hint-text">
+            Premi Invio per confermare più velocemente ⌨️
+        </div>
+    </div>
+
+    <!-- PASSA TELEFONO -->
+    <div id="screen-pass" class="screen">
+        <div class="big-emoji shake-anim">🤫</div>
+        <h2>Passa il telefono!</h2>
+        <p>Non sbirciare la risposta di chi ha scritto prima.<br>Passa il telefono alla persona accanto a te.</p>
+        <button class="btn-secondary" onclick="resumeGame()">Ho preso il telefono</button>
+    </div>
+
+    <!-- RISULTATO -->
+    <div id="screen-result" class="screen">
+        <div class="big-emoji">🎉</div>
+        <h2>La vostra storia</h2>
+        <div class="story-box" id="story-content"></div>
+        <button class="btn-primary" onclick="playStory()">Ascolta la storia 🔊</button>
+        <button class="btn-secondary" onclick="restartFromResult()">Crea una nuova storia</button>
+        <div class="subtext-small">
+            Suggerimento: leggetela ad alta voce tutti insieme… o fatela leggere al telefono 😉
+        </div>
+    </div>
+
+</div>
+
+<script>
+    // Configurazione campi
+    const stepsData = [
+        { key: "persona_a", label: "Chi è la Persona A?", placeholder: "Es. Il mio dentista" },
+        { key: "persona_b", label: "Chi è la Persona B?", placeholder: "Es. Peppa Pig" },
+        { key: "dove", label: "Dove sono?", placeholder: "Es. Sulla luna" },
+        { key: "azione", label: "Cosa stanno facendo?", placeholder: "Es. Ballano il tango" },
+        { key: "modo", label: "In che modo?", placeholder: "Es. In modo super imbarazzante" },
+        { key: "motivo", label: "Per quale motivo?", placeholder: "Es. Per salvare il mondo" },
+        { key: "dice_a", label: "Cosa dice A?", placeholder: "Es. Dammi i soldi!" },
+        { key: "dice_b", label: "Cosa risponde B?", placeholder: "Es. Mai nella vita!" },
+        { key: "osservatore", label: "Chi li vede?", placeholder: "Es. Un piccione gigante" },
+        { key: "dice_osservatore", label: "L'osservatore dice:", placeholder: "Es. Che imbarazzo..." }
+    ];
+
+    let currentStep = 0;
+    let answers = {};
+    let narrationUtterance = null;
+
+    const screens = {
+        home: document.getElementById('screen-home'),
+        game: document.getElementById('screen-game'),
+        pass: document.getElementById('screen-pass'),
+        result: document.getElementById('screen-result')
+    };
+
+    const els = {
+        question: document.getElementById('question-text'),
+        input: document.getElementById('game-input'),
+        progress: document.getElementById('step-count'),
+        story: document.getElementById('story-content'),
+        dots: document.getElementById('step-dots')
+    };
+
+    function showScreen(name) {
+        Object.values(screens).forEach(s => s.classList.remove('active'));
+        screens[name].classList.add('active');
+    }
+
+    function buildDots() {
+        els.dots.innerHTML = "";
+        for (let i = 0; i < stepsData.length; i++) {
+            const dot = document.createElement('div');
+            dot.className = 'step-dot' + (i === currentStep ? ' active' : '');
+            els.dots.appendChild(dot);
+        }
+    }
+
+    function startGame() {
+        cancelSpeech();
+        currentStep = 0;
+        answers = {};
+        updateGameUI();
+        showScreen('game');
+        setTimeout(() => els.input.focus(), 120);
+    }
+
+    function restartFromResult() {
+        // Piccolo reset che passa dalla home per "resettare" il mood
+        showScreen('home');
+        setTimeout(startGame, 280);
+    }
+
+    function updateGameUI() {
+        const step = stepsData[currentStep];
+        els.question.innerText = step.label;
+        els.input.placeholder = step.placeholder;
+        els.input.value = '';
+        els.progress.innerText = `Domanda ${currentStep + 1} di ${stepsData.length}`;
+        buildDots();
+    }
+
+    function nextStep() {
+        const val = els.input.value.trim();
+        if (!val) {
+            els.input.placeholder = "Scrivi qualcosa dai! 🍊";
+            return;
+        }
+
+        // Salva risposta
+        answers[stepsData[currentStep].key] = val;
+        currentStep++;
+
+        if (currentStep < stepsData.length) {
+            showScreen('pass');
+        } else {
+            buildStory();
+        }
+    }
+
+    function resumeGame() {
+        updateGameUI();
+        showScreen('game');
+        setTimeout(() => els.input.focus(), 120);
+    }
+
+    function buildStory() {
+        const html = `
+            <div class="story-part">
+                <span class="highlight">${answers.persona_a}</span> e 
+                <span class="highlight">${answers.persona_b}</span> si trovano 
+                <span class="highlight">${answers.dove}</span>.
+            </div>
+            
+            <div class="story-part">
+                Stanno <span class="highlight">${answers.azione}</span> 
+                <span class="highlight">${answers.modo}</span>, 
+                proprio <span class="highlight">${answers.motivo}</span>.
+            </div>
+
+            <div class="story-part">
+                A quel punto, <strong>${answers.persona_a}</strong> dice:
+                <div class="dialogue">"${answers.dice_a}"</div>
+            </div>
+
+            <div class="story-part">
+                Ma <strong>${answers.persona_b}</strong> risponde:
+                <div class="dialogue">"${answers.dice_b}"</div>
+            </div>
+
+            <div class="story-part">
+                All'improvviso li vede <span class="highlight">${answers.osservatore}</span>, 
+                che esclama:
+                <div class="dialogue" style="font-weight:bold;">"${answers.dice_osservatore}"</div>
+            </div>
+        `;
+
+        els.story.innerHTML = html;
+        showScreen('result');
+    }
+
+    // Costruisce il testo continuo per la voce narrante
+    function buildNarrationText() {
+        return (
+            `${answers.persona_a} e ${answers.persona_b} si trovano ${answers.dove}. ` +
+            `Stanno ${answers.azione} ${answers.modo}, proprio ${answers.motivo}. ` +
+            `A quel punto, ${answers.persona_a} dice: ${answers.dice_a}. ` +
+            `Ma ${answers.persona_b} risponde: ${answers.dice_b}. ` +
+            `All'improvviso li vede ${answers.osservatore}, che esclama: ${answers.dice_osservatore}.`
+        );
+    }
+
+    function cancelSpeech() {
+        if ('speechSynthesis' in window) {
+            window.speechSynthesis.cancel();
+        }
+    }
+
+    function playStory() {
+        if (!('speechSynthesis' in window)) {
+            alert("La voce narrante non è supportata su questo dispositivo/browser.");
+            return;
+        }
+
+        cancelSpeech();
+
+        const text = buildNarrationText();
+        narrationUtterance = new SpeechSynthesisUtterance(text);
+        narrationUtterance.lang = 'it-IT';
+        narrationUtterance.rate = 1.02;
+        narrationUtterance.pitch = 1.0;
+
+        window.speechSynthesis.speak(narrationUtterance);
+    }
+
+    // Enter key support
+    els.input.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') nextStep();
+    });
+</script>
+
+</body>
+</html>
